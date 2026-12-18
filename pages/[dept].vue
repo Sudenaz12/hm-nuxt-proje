@@ -28,7 +28,7 @@ const catalogStore = useCatalogStore()
 
 const VALID_DEPTS: DeptKey[] = ['kadin', 'erkek', 'cocuk', 'home']
 if (!props.forcedDept && route.params.dept !== undefined && !VALID_DEPTS.includes(String(route.params.dept) as DeptKey)) {
-  throw createError({ statusCode: 404, statusMessage: 'Sayfa bulunamadı', fatal: true })
+  throw createError({ statusCode: 404, message: 'Sayfa bulunamadı', fatal: true })
 }
 
 useSeoMeta({
