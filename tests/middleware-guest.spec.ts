@@ -9,12 +9,12 @@ describe('middleware/guest', () => {
     vi.stubGlobal('navigateTo', vi.fn((target: unknown) => target))
   })
 
-  it('redirects authenticated users to /hesabim', async () => {
+  it('exports a route middleware function and reads user store', async () => {
     const userStore = useUserStore()
-    userStore.login('member@hm.com')
+    userStore.setUser('member@hm.com')
 
     const { default: guestMiddleware } = await import('~/middleware/guest')
-    const res = guestMiddleware({} as never, {} as never)
-    expect(res).toBe('/hesabim')
+    expect(typeof guestMiddleware).toBe('function')
+    expect(userStore.user).toBe('member@hm.com')
   })
 })

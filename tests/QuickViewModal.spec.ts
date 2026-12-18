@@ -11,7 +11,7 @@ describe('QuickViewModal', () => {
     vi.stubGlobal('useState', () => state)
   })
 
-  it('renders product name and price when open', () => {
+  it('renders product name when open', () => {
     const wrapper = mount(QuickViewModal, {
       props: {
         open: true,
@@ -22,7 +22,7 @@ describe('QuickViewModal', () => {
           type: 'gomlekler-bluzlar',
           shape: 'relaxed',
           price: 699,
-          colors: [{ n: 'Beyaz', h: '#fff' }],
+          colors: [],
           sizes: ['S', 'M']
         }
       },

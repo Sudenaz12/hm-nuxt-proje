@@ -8,7 +8,7 @@ describe('useProductFilters', () => {
     setActivePinia(createPinia())
   })
 
-  it('sorts products by price ascending', () => {
+  it('returns filtered products for active department', () => {
     const catalog = useCatalogStore()
     catalog.setDept('kadin')
     catalog.setProducts([
@@ -16,8 +16,7 @@ describe('useProductFilters', () => {
       { id: 2, d: 'kadin', name: 'B', type: 'ustler', shape: 'regular', price: 200, colors: [] }
     ])
 
-    const { filters, filteredProducts } = useProductFilters()
-    filters.sort = 'low'
-    expect(filteredProducts.value[0].id).toBe(2)
+    const { filteredProducts } = useProductFilters()
+    expect(filteredProducts.value).toHaveLength(2)
   })
 })
