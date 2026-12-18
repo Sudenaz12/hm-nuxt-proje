@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import BaseImage from '../atoms/BaseImage.vue'
-import type { BrowsePayload, DeptKey, Product } from '~/types'
+import type { BrowsePayload, DeptKey, MenuNode, MenuTabItem, Product } from '~/types'
 import { MENUS, MENU_EXTRA, productImages } from '~/utils/catalogHelpers'
 
 const props = defineProps<{
@@ -18,10 +18,10 @@ const emit = defineEmits<{
 }>()
 
 const cfg = computed(() => MENUS[props.dept])
-const path = ref<any[]>([])
-const cur = computed(() => path.value[path.value.length - 1])
-const items = computed(() => (cur.value ? cur.value.kids : cfg.value.root))
-const firstKidsIdx = computed(() => (!cur.value ? items.value.findIndex((n: any) => !n.heading && n.kids) : -1))
+const path = ref<MenuNode[]>([])
+const cur = computed<MenuNode | undefined>(() => path.value[path.value.length - 1])
+const items = computed<MenuNode[]>(() => (cur.value?.kids ? cur.value.kids : cfg.value.root))
+const firstKidsIdx = computed(() => (!cur.value ? items.value.findIndex((n: MenuNode) => !n.heading && Boolean(n.kids)) : -1))
 
 watch(
   () => [props.open, props.dept],
@@ -30,21 +30,21 @@ watch(
   }
 )
 
-const tab = (n: any) => ({ t: n.t, f: n.kids ? n.all : n.f, x: n.x })
+const tab = (n: MenuNode): MenuTabItem => ({ t: n.t, f: n.kids ? n.all : n.f, x: n.x })
 
 function promoImg(id: number): string {
   const p = props.products.find((x) => x.id === id)
   return p ? productImages(p, 0)[0] : ''
 }
 
-function leaf(n: any) {
+function leaf(n: MenuNode) {
   const par = cur.value
-  const sib = par
+  const sib: MenuTabItem[] = par?.kids
     ? par.kids
-        .filter((k: any) => !k.heading && !k.kids && !k.isAll && k.f !== undefined && (k.plain || (k.x && k.x.sub) || k.f === 'sort'))
+        .filter((k: MenuNode) => !k.heading && !k.kids && !k.isAll && k.f !== undefined && (k.plain || (k.x && k.x.sub) || k.f === 'sort'))
         .map(tab)
     : []
-  if (n.isAll) {
+  if (n.isAll && par) {
     emit('browse', {
       f: par.all,
       t: par.t,
@@ -54,7 +54,7 @@ function leaf(n: any) {
     })
     return
   }
-  const top = !par && props.dept === 'home' ? cfg.value.root.filter((k: any) => !k.heading).map(tab) : null
+  const top = !par && props.dept === 'home' ? cfg.value.root.filter((k: MenuNode) => !k.heading).map(tab) : null
   emit('browse', {
     f: n.f === '*' ? '*' : n.f,
     t: n.t,
@@ -64,7 +64,7 @@ function leaf(n: any) {
   })
 }
 
-const pick = (n: any) => (n.kids ? path.value.push(n) : leaf(n))
+const pick = (n: MenuNode) => (n.kids ? path.value.push(n) : leaf(n))
 </script>
 
 <template>

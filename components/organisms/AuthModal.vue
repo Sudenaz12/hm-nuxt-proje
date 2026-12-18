@@ -5,7 +5,7 @@ import PasswordField from '../molecules/PasswordField.vue'
 import SignupForm from './SignupForm.vue'
 import BaseButton from '../atoms/BaseButton.vue'
 import PriceTag from '../atoms/PriceTag.vue'
-import type { Address, Order, UserAccount } from '~/types'
+import type { Address, Order, RegisterPayload, UserAccount } from '~/types'
 
 const props = defineProps<{
   open: boolean
@@ -65,13 +65,13 @@ const next = (e: string) => {
   step.value = props.users.some((u) => u.email === e) ? 'password' : 'signup'
 }
 function login() {
-  if (props.users.some((u) => u.email === email.value && (u.pass === pw.value || (u as any).password === pw.value))) {
+  if (props.users.some((u) => u.email === email.value && (u.pass === pw.value || u.password === pw.value))) {
     done(email.value)
   } else {
     err.value = 'Şifre hatalı.'
   }
 }
-function register(d: any) {
+function register(d: RegisterPayload) {
   emit('register', { email: d.email, name: d.email, pass: d.password })
   emit('close')
 }

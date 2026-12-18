@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import BaseImage from '../atoms/BaseImage.vue'
-import type { BrowsePayload, Campaign, DeptKey, Product } from '~/types'
+import type { BrowsePayload, Campaign, DeptKey, Product, PromoBannerItem } from '~/types'
 import { productImages } from '~/utils/catalogHelpers'
 import { slug } from '~/utils/menuData'
 import { photoUrl } from '~/utils/photos'
 
 const props = defineProps<{
   dept: DeptKey
-  main?: any
-  hero?: any[]
-  cols?: any[]
+  main?: PromoBannerItem
+  hero?: PromoBannerItem[]
+  cols?: PromoBannerItem[]
   products: Product[]
   campaigns: Record<string, Campaign>
 }>()
@@ -23,16 +23,21 @@ const emit = defineEmits<{
 
 const openAgeKey = ref('')
 
-const openCol = (c: any) =>
-  c.cat ? emit('browse', { f: slug(c.cat), t: c.cat, dept: props.dept }) : emit('openProduct', c.id)
+const openCol = (c: PromoBannerItem) => {
+  if (c.cat) {
+    emit('browse', { f: slug(c.cat), t: c.cat, dept: props.dept })
+  } else if (c.id) {
+    emit('openProduct', c.id)
+  }
+}
 
-function srcOf(item: any): string {
+function srcOf(item?: PromoBannerItem): string {
   if (item?.img) return photoUrl(item.img)
   const p = props.products.find((x) => x.id === item?.id)
   return p ? productImages(p, 0)[0] : ''
 }
 
-function openItem(item: any) {
+function openItem(item?: PromoBannerItem) {
   if (item?.camp) {
     emit('openCampaign', item.camp)
   } else if (item?.id) {
@@ -46,7 +51,7 @@ function toggleAge(key: string) {
   openAgeKey.value = openAgeKey.value === key ? '' : key
 }
 
-function ageOptions(item: any) {
+function ageOptions(item?: PromoBannerItem) {
   const c = item?.camp && props.campaigns[item.camp]
   return (
     (c && c.ages) || [

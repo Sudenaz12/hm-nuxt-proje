@@ -88,7 +88,7 @@ const crumbs = computed(() => {
   const p = product.value
   if (!p) return []
   const c = CATS[p.type] || ''
-  const par = p.d === 'home' ? ROOTS.home?.kids.find((g: any) => g.kids && g.kids.some((k: any) => k.f === p.type)) : null
+  const par = p.d === 'home' ? ROOTS.home?.kids.find((g) => g.kids && g.kids.some((k) => k.f === p.type)) : null
   const items: Array<{ t: string; go?: () => void }> = [
     { t: 'Başlangıç sayfası', go: () => navigateTo('/kadin') },
     { t: DEPTS.find((d) => d.k === p.d)?.t || '', go: () => navigateTo('/' + p.d) }

@@ -1,7 +1,7 @@
 // @ts-nocheck
-import type { Product } from '~/types'
+import type { CampaignAgeFilter, CampaignDetail, CampaignLook, Product } from '~/types'
 
-export const CAMPAIGNS = {
+export const CAMPAIGNS: Record<string, CampaignDetail> = {
   'parti-sezonu': {
     dept: 'kadin',
     title: 'Dress Code : Yılbaşı',
@@ -145,7 +145,7 @@ export const CAMPAIGNS = {
   }
 }
 
-export function campaignProducts(camp: any, products: Product[], ageFilter: any = null) {
+export function campaignProducts(camp: CampaignDetail, products: Product[], ageFilter: CampaignAgeFilter | null = null) {
   let list = products.filter(camp.filter)
   if (ageFilter) {
     list = list.filter(p => {
@@ -158,7 +158,7 @@ export function campaignProducts(camp: any, products: Product[], ageFilter: any 
   return list
 }
 
-export function lookProducts(camp: any, look: any, products: Product[], ageFilter: any = null) {
+export function lookProducts(camp: CampaignDetail, look: CampaignLook, products: Product[], ageFilter: CampaignAgeFilter | null = null) {
   const pool = campaignProducts(camp, products, ageFilter)
   const matched = pool.filter(p => look.types.includes(p.type))
   return (matched.length >= 4 ? matched : pool).slice(0, 4)

@@ -6,13 +6,14 @@ import { useCatalogStore } from '~/stores/useCatalogStore'
 import { useUserStore } from '~/stores/useUserStore'
 import { CAMPAIGNS, campaignProducts, lookProducts } from '~/utils/campaigns'
 import { photoUrl } from '~/utils/photos'
+import type { CampaignAgeFilter, CampaignDetail, CampaignLook } from '~/types'
 
 const route = useRoute()
 const catalogStore = useCatalogStore()
 const userStore = useUserStore()
 
 const campSlug = computed(() => String(route.params.slug || 'parti-sezonu'))
-const camp = computed<any>(() => (CAMPAIGNS as any)[campSlug.value] || (CAMPAIGNS as any)['parti-sezonu'])
+const camp = computed<CampaignDetail>(() => CAMPAIGNS[campSlug.value] || CAMPAIGNS['parti-sezonu'])
 
 useHead({
   title: computed(() => (camp.value ? `${camp.value.title} | H&M TR` : 'Kampanya | H&M TR'))
@@ -36,14 +37,14 @@ watch(
   { immediate: true }
 )
 
-const activeAge = computed(() => {
+const activeAge = computed<CampaignAgeFilter | null>(() => {
   if (!camp.value?.isKids || !camp.value?.ages?.length) return null
-  return camp.value.ages.find((a: any) => a.key === activeAgeKey.value) || camp.value.ages[0]
+  return camp.value.ages.find((a: CampaignAgeFilter) => a.key === activeAgeKey.value) || camp.value.ages[0]
 })
 
 const allProducts = computed(() => campaignProducts(camp.value, catalogStore.products, activeAge.value))
 const looks = computed(() =>
-  (camp.value?.looks || []).map((l: any) => ({
+  (camp.value?.looks || []).map((l: CampaignLook) => ({
     ...l,
     src: photoUrl(l.img),
     items: lookProducts(camp.value, l, catalogStore.products, activeAge.value)

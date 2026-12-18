@@ -148,6 +148,7 @@ export interface UserAccount {
   email: string
   name: string
   pass?: string
+  password?: string
 }
 
 export interface CampaignAgeGroup {
@@ -187,4 +188,78 @@ export interface MenuExtraLink {
 export interface DeptMeta {
   k: DeptKey
   t: string
+}
+
+export interface MenuNode {
+  t: string
+  f?: string
+  all?: string
+  dept?: DeptKey
+  x?: Record<string, string>
+  kids?: MenuNode[]
+  heading?: boolean
+  isAll?: boolean
+  plain?: boolean
+  badge?: string
+}
+
+export interface MenuTabItem {
+  t: string
+  f?: string
+  x?: Record<string, string>
+}
+
+export interface DeptMenuConfig {
+  root: MenuNode[]
+  tabs: MenuTabItem[]
+  promo?: number[]
+}
+
+export interface CampaignLook {
+  img: string
+  label: string
+  types: string[]
+}
+
+export interface CampaignAgeFilter {
+  key: string
+  label: string
+  g?: string
+  age?: string
+  s?: string
+}
+
+export interface CampaignDetail {
+  dept: DeptKey
+  title: string
+  subtitle?: string
+  isKids?: boolean
+  ages?: CampaignAgeFilter[]
+  looks?: CampaignLook[]
+  filter: (p: Product) => boolean
+}
+
+export interface PromoBannerItem {
+  id?: number
+  img?: string
+  t?: string
+  sub?: string
+  cat?: string
+  camp?: string
+  kids?: boolean
+  cta?: string
+}
+
+export interface RegisterPayload {
+  email: string
+  password: string
+}
+
+export type ToastType = 'success' | 'error' | 'info' | 'warning'
+
+export interface ToastMessage {
+  id: string
+  type: ToastType
+  message: string
+  duration?: number
 }

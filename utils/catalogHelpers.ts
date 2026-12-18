@@ -1,7 +1,7 @@
 import { drawArt } from './art'
 import { ROOTS, SPECS } from './menuData'
 import { expandLocalKey, photoUrl, setFallback } from './photos'
-import type { DeptKey, DeptMeta, MenuExtraLink, Product, ProductReviewSummary } from '~/types'
+import type { DeptKey, DeptMenuConfig, DeptMeta, MenuExtraLink, MenuNode, MenuTabItem, Product, ProductReviewSummary } from '~/types'
 
 const PHOTO_FILES = import.meta.glob('~/assets/photos/*.{jpg,jpeg,png,webp,avif}', {
   eager: true,
@@ -116,17 +116,17 @@ const EXTRA: Record<DeptKey, any> = {
   }
 }
 
-const leafTab = (n: any) => ({ t: n.t, f: n.kids ? n.all : n.f, x: n.x })
-const landingTabs = (d: DeptKey) => {
-  const root = ROOTS[d]
-  if (d === 'home') return [{ t: 'Tümü', f: '*', x: {} }, ...root.kids.filter((k: any) => !k.heading).map(leafTab)]
-  const g = root.kids.find((k: any) => k.kids && k.kids.some((c: any) => c.plain))
-  return [{ t: 'Tümü', f: '*', x: {} }, ...g.kids.filter((k: any) => k.plain).slice(0, 8).map(leafTab)]
+const leafTab = (n: MenuNode): MenuTabItem => ({ t: n.t, f: n.kids ? n.all : n.f, x: n.x })
+const landingTabs = (d: DeptKey): MenuTabItem[] => {
+  const root = ROOTS[d] as MenuNode
+  if (d === 'home') return [{ t: 'Tümü', f: '*', x: {} }, ...(root.kids || []).filter((k: MenuNode) => !k.heading).map(leafTab)]
+  const g = (root.kids || []).find((k: MenuNode) => k.kids && k.kids.some((c: MenuNode) => c.plain))
+  return [{ t: 'Tümü', f: '*', x: {} }, ...((g?.kids || []).filter((k: MenuNode) => k.plain).slice(0, 8).map(leafTab))]
 }
 
 export const MENUS = Object.fromEntries(
-  DEPTS.map(({ k }) => [k, { root: ROOTS[k].kids, tabs: landingTabs(k), ...EXTRA[k] }])
-) as Record<DeptKey, any>
+  DEPTS.map(({ k }) => [k, { root: (ROOTS[k] as MenuNode).kids || [], tabs: landingTabs(k), ...EXTRA[k] }])
+) as Record<DeptKey, DeptMenuConfig>
 
 const cache = new Map<string, string[]>()
 
