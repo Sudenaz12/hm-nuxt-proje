@@ -47,7 +47,7 @@ hm-nuxt/
 │   ├── organisms/    # Bağımsız arayüz bölümleri ve modallar (21 bileşen)
 │   └── templates/    # Sayfa şablonları (MainLayout, ListingTemplate, ProductTemplate)
 ├── layouts/          # default, auth, checkout, account
-├── pages/            # 23 sayfa (dinamik ve iç içe rotalar dahil)
+├── pages/            # 24 sayfa (`marka/[slug].vue` dahil, dinamik ve iç içe rotalar)
 ├── stores/           # Pinia: useCatalogStore, useCartStore, useUserStore, useUiStore, useFavoritesStore
 ├── composables/      # useProducts, useProductFilters, useCart, useCategories, useFavorites, useToast, useFirebaseAuth, useFirestoreService
 ├── middleware/       # auth, guest, cart-not-empty
@@ -55,7 +55,7 @@ hm-nuxt/
 ├── server/           # Nitro API uçları ve products.json / campaigns.json
 ├── server-api/       # Bağımsız Express yerel JSON API (port 3001)
 ├── types/            # Ortak TypeScript arayüzleri (strict: true)
-└── tests/            # Vitest test paketleri
+└── tests/            # 32 Vitest test dosyası (48/48 test)
 ```
 
 ---
@@ -64,7 +64,7 @@ hm-nuxt/
 
 | Rota Grubu | Render Modu | Gerekçe |
 | :--- | :--- | :--- |
-| `/`, `/kadin`, `/erkek`, `/cocuk`, `/home`, `/arama`, `/urun/**`, `/kampanya/**` | **SSR** (`ssr: true`) | Arama motoru indekslemesi (SEO), hızlı ilk içerik çizimi ve güncel katalog verisi |
+| `/`, `/kadin`, `/erkek`, `/cocuk`, `/home`, `/arama`, `/urun/**`, `/kampanya/**`, `/marka/**` | **SSR** (`ssr: true`) | Arama motoru indekslemesi (SEO), hızlı ilk içerik çizimi ve güncel katalog verisi |
 | `/hakkimizda`, `/sss`, `/iletisim`, `/gizlilik`, `/iade-kosullari`, `/kullanim-kosullari` | **SSG** (`prerender: true`) | Nadiren değişen kurumsal ve yasal içeriklerin derleme zamanında statik üretimi |
 | `/sepet`, `/odeme`, `/siparis-onay`, `/hesabim/**`, `/favoriler` | **CSR** (`ssr: false`) | Kullanıcıya özel oturum, sepet ve ödeme adımlarının istemci tarafında etkileşimli yönetimi |
 
@@ -86,8 +86,14 @@ hm-nuxt/
 - `GET /api/filters/meta`
 
 ### Firebase Auth & Firestore
-- `plugins/firebase.client.ts`, `runtimeConfig.public` üzerinden `.env` anahtarlarını okur.
+- `plugins/firebase.client.ts`, `runtimeConfig.public` üzerinden `.env` anahtarlarını okur (canlı Firebase projesi `.env` üzerinden bağlanır; anahtar yoksa güvenli `localStorage` fallback aktif olur).
 - `composables/useFirebaseAuth.ts` ve `composables/useFirestoreService.ts` aracılığıyla `firestore.rules` ile uyumlu **6 koleksiyon** (`users`, `carts`, `favorites`, `addresses`, `orders`, `reviews`) yönetilir.
+
+### Güncel Doğrulama Özeti
+- **Testler:** `32/32` dosya, `48/48` test geçti (`npm run test -- --no-cache`).
+- **Commit Sayısı:** `51+` anlamlı commit.
+- **Rota / 404 Düzeltmesi:** Bilinmeyen departman rotaları (`pages/[dept].vue`) `createError({ statusCode: 404, message: 'Sayfa bulunamadı', fatal: true })` ile doğrudan `error.vue` sayfasına düşer.
+- **Marka Sayfası:** `pages/marka/[slug].vue` (`/marka/**`, SSR) `server-api` `/api/brands/:slug` üzerinden veya yerel katalog fallback'i ile markaya özel ürünleri listeler.
 
 ---
 
