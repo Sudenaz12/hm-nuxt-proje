@@ -30,6 +30,7 @@ export default defineNuxtConfig({
     '/arama': { ssr: true },
     '/urun/**': { ssr: true },
     '/kampanya/**': { ssr: true },
+    '/marka/**': { ssr: true },
     // SSG (prerender)
     '/hakkimizda': { prerender: true },
     '/sss': { prerender: true },
