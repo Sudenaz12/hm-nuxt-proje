@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive, ref, watch } from 'vue'
+import { onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import BaseButton from '../atoms/BaseButton.vue'
 import BaseCheckbox from '../atoms/BaseCheckbox.vue'
 import BaseIcon from '../atoms/BaseIcon.vue'
@@ -16,6 +16,20 @@ const emit = defineEmits<{
   (e: 'close'): void
   (e: 'save', payload: Omit<Address, 'id'>, editId?: number): void
 }>()
+
+function onKeyDown(e: KeyboardEvent) {
+  if (props.open && e.key === 'Escape') {
+    emit('close')
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeyDown)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeyDown)
+})
 
 const form = reactive({
   title: '',
