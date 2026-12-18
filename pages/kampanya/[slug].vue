@@ -15,8 +15,11 @@ const userStore = useUserStore()
 const campSlug = computed(() => String(route.params.slug || 'parti-sezonu'))
 const camp = computed<CampaignDetail>(() => CAMPAIGNS[campSlug.value] || CAMPAIGNS['parti-sezonu'])
 
-useHead({
-  title: computed(() => (camp.value ? `${camp.value.title} | H&M TR` : 'Kampanya | H&M TR'))
+useSeoMeta({
+  title: () => (camp.value ? `${camp.value.title} | H&M TR` : 'Kampanya | H&M TR'),
+  description: () => camp.value?.subtitle || 'H&M Türkiye özel kampanya seçkisi.',
+  ogTitle: () => (camp.value ? `${camp.value.title} | H&M TR` : 'Kampanya | H&M TR'),
+  ogDescription: () => camp.value?.subtitle || 'H&M Türkiye özel kampanya seçkisi.'
 })
 
 const tab = ref<'ilham' | 'koleksiyon'>('ilham')

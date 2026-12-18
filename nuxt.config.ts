@@ -8,6 +8,31 @@ export default defineNuxtConfig({
   // Server-Side Rendering aktif (ilk istekte HTML sunucudan gelir)
   ssr: true,
 
+  routeRules: {
+    // SSR
+    '/': { ssr: true },
+    '/kadin': { ssr: true },
+    '/erkek': { ssr: true },
+    '/cocuk': { ssr: true },
+    '/home': { ssr: true },
+    '/arama': { ssr: true },
+    '/urun/**': { ssr: true },
+    '/kampanya/**': { ssr: true },
+    // SSG (prerender)
+    '/hakkimizda': { prerender: true },
+    '/sss': { prerender: true },
+    '/iletisim': { prerender: true },
+    '/gizlilik': { prerender: true },
+    '/iade-kosullari': { prerender: true },
+    '/kullanim-kosullari': { prerender: true },
+    // CSR
+    '/sepet': { ssr: false },
+    '/odeme': { ssr: false },
+    '/siparis-onay': { ssr: false },
+    '/hesabim/**': { ssr: false },
+    '/favoriler': { ssr: false }
+  },
+
   modules: ['@pinia/nuxt'],
 
   css: ['~/assets/styles/tokens.css'],

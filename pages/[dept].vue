@@ -25,6 +25,21 @@ const props = defineProps<{
 
 const route = useRoute()
 const catalogStore = useCatalogStore()
+
+useSeoMeta({
+  title: () => {
+    const d = props.forcedDept || String(route.params.dept || 'kadin')
+    const meta = DEPTS.find((x) => x.k === d)
+    return meta ? `${meta.t} Koleksiyonu | H&M TR` : 'H&M Online Alışveriş | H&M TR'
+  },
+  description: 'H&M Türkiye sezon koleksiyonları, yeni gelenler ve fırsatlar.',
+  ogTitle: () => {
+    const d = props.forcedDept || String(route.params.dept || 'kadin')
+    const meta = DEPTS.find((x) => x.k === d)
+    return meta ? `${meta.t} | H&M TR` : 'H&M Türkiye'
+  },
+  ogDescription: 'H&M Türkiye online mağazası - Kadın, Erkek, Çocuk ve Home.'
+})
 const uiStore = useUiStore()
 const { favoriteIds, toggleFavorite } = useFavorites()
 const {

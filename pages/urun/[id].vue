@@ -21,6 +21,25 @@ import { ROOTS } from '~/utils/menuData'
 
 const route = useRoute()
 const catalogStore = useCatalogStore()
+
+useSeoMeta({
+  title: () => {
+    const id = Number(route.params.id)
+    const p = catalogStore.byId(id)
+    return p ? `${p.name} | H&M TR` : 'Ürün Detayı | H&M TR'
+  },
+  description: () => {
+    const id = Number(route.params.id)
+    const p = catalogStore.byId(id)
+    return p?.description || `${p?.name || 'Ürün'} - H&M Türkiye online mağazası.`
+  },
+  ogTitle: () => {
+    const id = Number(route.params.id)
+    const p = catalogStore.byId(id)
+    return p ? `${p.name} | H&M TR` : 'Ürün Detayı | H&M TR'
+  },
+  ogDescription: 'H&M Türkiye online mağazasında beden ve renk seçeneklerini inceleyin.'
+})
 const uiStore = useUiStore()
 const {
   products: allProducts,
