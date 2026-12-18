@@ -165,7 +165,7 @@ function completeOrder() {
         <div v-if="step === 1" class="checkout-card">
           <div class="checkout-card__head">
             <h1>TESLİMAT ADRESİ</h1>
-            <BaseButton variant="secondary" @click="addressModalOpen = true">+ Yeni Adres Ekle</BaseButton>
+            <BaseButton variant="outline" class="checkout-btn--auto" @click="addressModalOpen = true">+ Yeni Adres Ekle</BaseButton>
           </div>
 
           <div v-if="!cartStore.addresses.length" class="checkout-empty">
@@ -189,7 +189,7 @@ function completeOrder() {
           </div>
 
           <div class="checkout-actions">
-            <BaseButton variant="primary" @click="goToShipping">Kargo Seçimine Geç</BaseButton>
+            <BaseButton variant="solid" class="checkout-btn--auto" @click="goToShipping">Kargo Seçimine Geç</BaseButton>
           </div>
         </div>
 
@@ -213,8 +213,8 @@ function completeOrder() {
             </label>
           </div>
           <div class="checkout-actions">
-            <BaseButton variant="secondary" @click="step = 1">Geri</BaseButton>
-            <BaseButton variant="primary" @click="step = 3">Ödeme Adımına Geç</BaseButton>
+            <BaseButton variant="outline" class="checkout-btn--auto" @click="step = 1">Geri</BaseButton>
+            <BaseButton variant="solid" class="checkout-btn--auto" @click="step = 3">Ödeme Adımına Geç</BaseButton>
           </div>
         </div>
 
@@ -254,8 +254,8 @@ function completeOrder() {
           <p v-if="paymentErrors.acceptTerms" class="pay-err">{{ paymentErrors.acceptTerms }}</p>
 
           <div class="checkout-actions">
-            <BaseButton type="button" variant="secondary" @click="step = 2">Geri</BaseButton>
-            <BaseButton type="submit" variant="primary">Siparişi Onayla</BaseButton>
+            <BaseButton type="button" variant="outline" class="checkout-btn--auto" @click="step = 2">Geri</BaseButton>
+            <BaseButton type="submit" variant="solid" class="checkout-btn--auto">Siparişi Onayla</BaseButton>
           </div>
         </form>
       </div>
@@ -413,6 +413,11 @@ function completeOrder() {
   justify-content: flex-end;
   gap: 10px;
   margin-top: 18px;
+}
+
+.checkout-btn--auto {
+  width: auto !important;
+  min-width: 150px;
 }
 
 .summary-row {
