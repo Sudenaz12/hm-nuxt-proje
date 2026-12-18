@@ -10,7 +10,7 @@ describe('useUserStore', () => {
   it('registers, logs in, and logs out a user', () => {
     const store = useUserStore()
     store.registerUser({ email: 'test@hm.com', name: 'Test', pass: 'Abc12345' })
-    expect(store.user).toBe('test@hm.com')
+    expect(store.user).toBe('Test')
 
     store.logout()
     expect(store.user).toBe('')
