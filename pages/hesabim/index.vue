@@ -40,7 +40,7 @@ function handleLogout() {
         <h1>HESABIM</h1>
         <p class="acc-sub">Hoş geldin, {{ currentAccount?.name || userStore.user }}</p>
       </div>
-      <BaseButton variant="secondary" @click="handleLogout">Çıkış Yap</BaseButton>
+      <BaseButton variant="outline" class="acc-logout" @click="handleLogout">Çıkış Yap</BaseButton>
     </div>
 
     <BaseDivider />
@@ -86,6 +86,11 @@ function handleLogout() {
   color: #555;
 }
 
+.acc-logout {
+  width: auto !important;
+  min-width: 130px;
+}
+
 .acc-cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -101,6 +106,9 @@ function handleLogout() {
   text-decoration: none;
   color: #222;
   background: #fff;
+  min-width: 0;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .acc-card:hover {
@@ -116,6 +124,8 @@ function handleLogout() {
   font-size: 13px;
   font-weight: 600;
   text-transform: uppercase;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 @media (max-width: 768px) {
