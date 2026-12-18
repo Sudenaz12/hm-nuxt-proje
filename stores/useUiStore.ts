@@ -12,6 +12,7 @@ export const useUiStore = defineStore('ui', () => {
   const storeLocatorProductId = ref<number | null>(null)
   const storeLocatorColorIdx = ref<number>(0)
   const storeLocatorSize = ref<string>('')
+  const quickViewProductId = ref<number | null>(null)
 
   function openMenu(currentDept: DeptKey, targetDept: DeptKey): boolean {
     if (menuOpen.value && currentDept === targetDept) {
@@ -31,12 +32,22 @@ export const useUiStore = defineStore('ui', () => {
     storeLocator.value = true
   }
 
+  function openQuickView(productId: number) {
+    closeOverlays()
+    quickViewProductId.value = productId
+  }
+
+  function closeQuickView() {
+    quickViewProductId.value = null
+  }
+
   function closeOverlays() {
     menuOpen.value = false
     search.value = false
     filter.value = false
     drawer.value = false
     storeLocator.value = false
+    quickViewProductId.value = null
   }
 
   return {
@@ -49,8 +60,11 @@ export const useUiStore = defineStore('ui', () => {
     storeLocatorProductId,
     storeLocatorColorIdx,
     storeLocatorSize,
+    quickViewProductId,
     openMenu,
     openStoreLocator,
+    openQuickView,
+    closeQuickView,
     closeOverlays
   }
 })

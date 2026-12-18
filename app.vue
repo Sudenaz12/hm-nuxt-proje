@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
+import ToastContainer from '~/components/organisms/ToastContainer.vue'
 import type { Campaign, DeptKey, Product } from '~/types'
 import { useCatalogStore } from '~/stores/useCatalogStore'
 import { useCartStore } from '~/stores/useCartStore'
@@ -37,4 +38,5 @@ onMounted(() => {
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
+  <ToastContainer />
 </template>
