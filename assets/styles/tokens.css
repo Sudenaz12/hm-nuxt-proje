@@ -1,0 +1,56 @@
+:root {
+  --hdr: 64px;
+  --bg: #FFFFFF;
+  --fg: #111111;
+  --mut: #666666;
+  --line: #E5E5E5;
+  --card: #F4F4F2;
+  --art: #F4F4F2;
+  --red: #E50010;
+  --font-sans: 'HM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+.pt {
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 20px 24px 16px;
+  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+}
+
+.lnk {
+  text-decoration: underline;
+  cursor: pointer;
+}
