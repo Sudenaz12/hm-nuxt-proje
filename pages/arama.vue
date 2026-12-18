@@ -89,7 +89,7 @@ async function retryLoad() {
       <h1 class="search-page__title">ÜRÜN ARAMA</h1>
       <form class="search-page__form" @submit.prevent="submitSearch">
         <BaseInput v-model="query" placeholder="Ürün, kategori veya renk ara..." />
-        <BaseButton type="submit" variant="primary">Ara</BaseButton>
+        <BaseButton type="submit" variant="solid" class="search-page__submit">Ara</BaseButton>
       </form>
 
       <div class="search-page__filters">
@@ -188,6 +188,12 @@ async function retryLoad() {
   display: flex;
   gap: 10px;
   max-width: 560px;
+}
+
+.search-page__submit {
+  width: auto !important;
+  min-width: 110px;
+  border: 1px solid #222;
 }
 
 .search-page__filters {
