@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import BaseButton from '../atoms/BaseButton.vue'
 import BaseIcon from '../atoms/BaseIcon.vue'
 import BaseImage from '../atoms/BaseImage.vue'
@@ -22,6 +22,20 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: 'close'): void
 }>()
+
+function onKeyDown(e: KeyboardEvent) {
+  if (props.open && e.key === 'Escape') {
+    emit('close')
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeyDown)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeyDown)
+})
 
 const { addToCart } = useCart()
 const { isFavorite, toggleFavorite } = useFavorites()
